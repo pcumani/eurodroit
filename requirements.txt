@@ -1,0 +1,13 @@
+datasets
+gradio
+llama-index
+llama-index-embeddings-huggingface
+llama-index-llms-google-genai
+llama-index-llms-ollama
+llama-index-readers-json
+llama-index-vector-stores-postgres
+llama-index-llms-vllm
+psycopg[binary,pool]
+python-dotenv
+rank_bm25
+sentence-transformers

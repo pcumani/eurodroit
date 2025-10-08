@@ -1,0 +1,40 @@
+services:
+  agent:
+    build: .
+    command: >
+      bash -c "python ./app/app.py"
+    ports:
+      - 7860:7860
+    depends_on:
+      eurodroit_db:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql+psycopg://eurodroit:eurodroit@eurodroit_db:5432/postgres
+
+  eurodroit_db:
+    image: ankane/pgvector
+    container_name: eurodroit_db
+    restart: always
+    environment:
+      POSTGRES_USER: eurodroit
+      POSTGRES_PASSWORD: eurodroit
+    ports:
+      - '5432:5432'
+    volumes:
+      - langgraph_demo_db:/var/lib/postgresql/data
+    healthcheck:
+      test: pg_isready -U eurodroit
+      start_period: 10s
+      timeout: 1s
+      retries: 5
+      interval: 5s
+
+  adminer:
+    image: adminer
+    restart: always
+    ports:
+      - 8080:8080
+
+volumes:
+  langgraph_demo_db:
+    driver: local
